@@ -1,8 +1,6 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.jpg">
-    <img alt="Whisper Ring: a white 3D-printed signet ring with a mic grille and a dark push-to-talk key" src="docs/images/hero-light.jpg" width="800">
-  </picture>
+  <img alt="Whisper Ring: a white 3D-printed signet ring with a mic grille and a dark push-to-talk key" src="docs/images/hero-light.jpg#gh-light-mode-only" width="800">
+  <img alt="Whisper Ring: a white 3D-printed signet ring with a mic grille and a dark push-to-talk key" src="docs/images/hero-dark.jpg#gh-dark-mode-only" width="800">
 </p>
 
 <h1 align="center">Whisper Ring</h1>
@@ -12,8 +10,8 @@ Tap it, whisper, and your words land in Claude Code, Codex or any app.<br>
 Open source · about $35 in parts · print it tonight.</p>
 
 <p align="center">
-  <a href="docs/demo.mp4"><img alt="Demo: whisper into the ring and the prompt appears in Claude Code (33 s, sound on)" src="docs/images/demo-poster.jpg" width="800"></a>
-  <br><sub>▶ 33-second demo, sound on · voice by <a href="https://github.com/naklecha/caramel-2">Caramel-2</a></sub>
+  <a href="docs/demo.mp4"><img alt="Demo: whisper into the ring and the prompt appears in Claude Code (32 s, sound on)" src="docs/images/demo-poster.jpg" width="800"></a>
+  <br><sub>▶ 32-second demo, sound on · voice by <a href="https://github.com/naklecha/caramel-2">Caramel-2</a></sub>
 </p>
 
 ## Why
@@ -38,10 +36,8 @@ flowchart LR
 ## Inside
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/explode-dark.gif">
-    <img alt="The ring coming apart: two printed halves, the XIAO board, the battery, the switch and the key" src="docs/images/explode-light.gif" width="720">
-  </picture>
+  <img alt="The ring coming apart: two printed halves, the XIAO board, the battery, the switch and the key" src="docs/images/explode-light.gif#gh-light-mode-only" width="720">
+  <img alt="The ring coming apart: two printed halves, the XIAO board, the battery, the switch and the key" src="docs/images/explode-dark.gif#gh-dark-mode-only" width="720">
 </p>
 
 Two printed halves, a Seeed XIAO nRF52840 Sense, a 50 mAh LiPo, a tact switch and a printed key. No glue is needed until you're happy with it.
