@@ -1,6 +1,5 @@
 <p align="center">
-  <img alt="Whisper Ring: a white 3D-printed signet ring with a mic grille and a dark push-to-talk key" src="docs/images/hero-light.jpg#gh-light-mode-only" width="800">
-  <img alt="Whisper Ring: a white 3D-printed signet ring with a mic grille and a dark push-to-talk key" src="docs/images/hero-dark.jpg#gh-dark-mode-only" width="800">
+  <img alt="Whisper Ring: a white 3D-printed signet ring with a mic grille and a dark push-to-talk key" src="docs/images/hero-light.jpg" width="800">
 </p>
 
 <h1 align="center">Whisper Ring</h1>
@@ -35,8 +34,7 @@ flowchart LR
 ## Inside
 
 <p align="center">
-  <img alt="The ring coming apart: two printed halves, the XIAO board, the battery, the switch and the key" src="docs/images/explode-light.gif#gh-light-mode-only" width="720">
-  <img alt="The ring coming apart: two printed halves, the XIAO board, the battery, the switch and the key" src="docs/images/explode-dark.gif#gh-dark-mode-only" width="720">
+  <img alt="The ring coming apart: two printed halves, the XIAO board, the battery, the switch and the key" src="docs/images/explode-light.gif" width="720">
 </p>
 
 Two printed halves, a Seeed XIAO nRF52840 Sense, a 50 mAh LiPo, a tact switch and a printed key. No glue is needed until you're happy with it.

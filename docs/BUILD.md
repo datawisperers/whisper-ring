@@ -3,8 +3,7 @@
 About an evening: 90 minutes of printing, 30 minutes of soldering, 15 minutes to assemble and flash.
 
 <p align="center">
-  <img alt="Exploded view: half A, the board, the battery, the switch, the key and half B" src="images/exploded-light.jpg#gh-light-mode-only" width="640">
-  <img alt="Exploded view: half A, the board, the battery, the switch, the key and half B" src="images/exploded-dark.jpg#gh-dark-mode-only" width="640">
+  <img alt="Exploded view: half A, the board, the battery, the switch, the key and half B" src="images/exploded-light.jpg" width="640">
 </p>
 
 ## 1. Print
