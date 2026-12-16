@@ -47,7 +47,7 @@ Two printed halves, a Seeed XIAO nRF52840 Sense, a 50 mAh LiPo, a tact switch an
 
 <details>
 <summary><b>How it got here</b>: prototypes from the lab</summary>
-<p align="center"><img alt="Prototypes from November to December 2026: raised key, shell variations, clip test, wired stack, split housing, assembled ring" src="docs/images/prototypes.jpg" width="760"></p>
+<p align="center"><img alt="Prototypes from November to December 2026: first print, battery and board fit, raised key, shell variations, clip test, rough shell, key click test, split housing, on the finger, assembled ring" src="docs/images/prototypes.jpg" width="760"></p>
 </details>
 
 ## What you need
