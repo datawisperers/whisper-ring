@@ -40,9 +40,15 @@ flowchart LR
 Two printed halves, a Seeed XIAO nRF52840 Sense, a 50 mAh LiPo, a tact switch and a printed key. No glue is needed until you're happy with it.
 
 <p align="center">
-  <img alt="The printed ring, worn" src="docs/images/worn.jpg" width="400">
-  <img alt="The USB dongle" src="docs/images/dongle.jpg" width="300">
+  <img alt="The printed ring" src="docs/images/ring-photo.jpg" width="260">
+  <img alt="The ring, worn" src="docs/images/worn.jpg" width="260">
+  <img alt="The USB dongle, plugged in" src="docs/images/dongle.jpg" width="260">
 </p>
+
+<details>
+<summary><b>How it got here</b>: prototypes from the lab</summary>
+<p align="center"><img alt="Prototypes from November to December 2026: raised key, shell variations, clip test, wired stack, split housing, assembled ring" src="docs/images/prototypes.jpg" width="760"></p>
+</details>
 
 ## What you need
 

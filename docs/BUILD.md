@@ -38,7 +38,7 @@ PLA on a textured PEI plate. Tuned on a Bambu P1S; any well-calibrated printer s
 - Insulate both splices with heat shrink or Kapton.
 - Then tape the board and battery face to face with Kapton into one flat block, and fold the wires flat along it.
 
-<p align="center"><img alt="Board and battery taped into one block" src="images/electronics.jpg" width="360"></p>
+<p align="center"><img alt="Board and battery taped into one block" src="images/electronics.jpg" width="320"> <img alt="The USB-C port on the assembled ring" src="images/ring-usb-c.jpg" width="320"></p>
 
 ## 3. Flash
 
