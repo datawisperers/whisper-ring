@@ -1,10 +1,10 @@
 <p align="center">
-  <img alt="Whisper Ring: a white 3D-printed signet ring with a mic grille and a dark push-to-talk key" src="docs/images/hero-light.jpg" width="800">
+  <img alt="Whisper AI Ring: a white 3D-printed AI ring with a mic grille and a dark push-to-talk key" src="docs/images/hero-light.jpg" width="800">
 </p>
 
-<h1 align="center">Whisper Ring</h1>
+<h1 align="center">Whisper AI Ring</h1>
 
-<p align="center"><b>A 3D-printed ring you whisper to.</b><br>
+<p align="center"><b>A 3D-printed AI ring you whisper to.</b><br>
 Tap it, whisper, and your words land in Claude Code, Codex or any app.<br>
 Open source · about $35 in parts · print it tonight.</p>
 
