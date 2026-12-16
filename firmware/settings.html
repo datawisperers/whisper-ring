@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whisper Ring Settings</title>
+<style>
+  :root { --bg: #f6f6f4; --card: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #e3e3de; --accent: #2f6f5e; --accent-text: #ffffff; --warn: #a0522d; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161615; --card: #1f1f1d; --text: #ececea; --muted: #9a9a94; --line: #33332f; --accent: #6cc3a8; --accent-text: #0e1a16; --warn: #e3a07a; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width: 560px; margin: 32px auto; padding: 0 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.sub { color: var(--muted); margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 14px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+  label.h { display: block; font-weight: 600; margin-bottom: 4px; }
+  select, input[type=number] { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+  button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; }
+  button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  .chip { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+  #status { color: var(--muted); }
+  #status.ok { color: var(--accent); }
+  #status.err { color: var(--warn); }
+  pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; font-size: 13px; margin: 8px 0 0; }
+  .seen { font-size: 18px; font-weight: 600; min-height: 27px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .big { font-size: 26px; font-weight: 600; }
+  #batlog { font: 12px/1.6 ui-monospace, Menlo, monospace; color: var(--muted); max-height: 180px; overflow-y: auto; margin-top: 8px; }
+  .bad { color: var(--warn); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Whisper Ring</h1>
+  <p class="sub">Pick what the ring's button presses. The setting is saved on the dongle, so it works on any computer. On the ring: hold the button to talk, or tap it once to start and tap again to stop (green light stays on).</p>
+
+  <div class="card">
+    <div class="row">
+      <button id="connect" class="primary">Connect to dongle</button>
+      <span id="status">Not connected. Needs Chrome or Edge.</span>
+    </div>
+    <div class="muted">In the list, pick the port named Whisper Ring (the dongle). To see only the battery with no dongle, plug the ring in by USB and pick XIAO nRF52840 Sense.</div>
+  </div>
+
+  <div class="card">
+    <label class="h" for="key">Key</label>
+    <div class="row">
+      <select id="key"></select>
+      <span class="chip"><input type="checkbox" id="m_ctrl"> Ctrl</span>
+      <span class="chip"><input type="checkbox" id="m_shift"> Shift</span>
+      <span class="chip"><input type="checkbox" id="m_alt"> Alt / Option</span>
+      <span class="chip"><input type="checkbox" id="m_meta"> Cmd / Win</span>
+    </div>
+    <label class="h" for="mode">How</label>
+    <div class="row">
+      <select id="mode">
+        <option value="0">Hold: key down while recording</option>
+        <option value="1">Tap: one tap when recording starts, one when it stops (Win+H)</option>
+      </select>
+    </div>
+    <label class="h" for="lead">Lead-in (ms)</label>
+    <div class="row">
+      <input type="number" id="lead" min="0" max="2000" step="50" value="400">
+      <span class="muted">Audio is delayed by this much so the app is already recording when your first word arrives. Space needs about 400; a key combo can use 0 to 100.</span>
+    </div>
+    <label class="h" for="enter">Then press Enter (ms after stopping)</label>
+    <div class="row">
+      <input type="number" id="enter" min="0" max="5000" step="100" value="0">
+      <span class="muted">0 = off. For Win+H dictation into Codex: about 1000, so Windows finishes typing first. If half a sentence gets sent, raise it.</span>
+    </div>
+    <div class="row">
+      <button id="save" class="primary" disabled>Save to dongle</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <label class="h">Ring battery</label>
+    <div class="big" id="batv">–</div>
+    <div id="batinfo" class="muted">Connect, then press the ring's button once. It reports every minute, and twice a second while held.</div>
+    <div id="batlog"></div>
+  </div>
+
+  <div class="card">
+    <label class="h">For Claude Code</label>
+    <div id="cc"></div>
+  </div>
+
+  <div class="card">
+    <label class="h">Test</label>
+    <div class="muted">Click here, then press the ring's button. The key the dongle sends shows below.</div>
+    <div class="seen" id="seen" tabindex="0">–</div>
+  </div>
+</main>
+<script>
+const MOD = { ctrl: 0x01, shift: 0x02, alt: 0x04, meta: 0x08 };
+const KEYS = [["Space", 0x2C, "space"], ["Enter", 0x28, "enter"]];
+for (let i = 13; i <= 24; i++) KEYS.push(["F" + i, 0x68 + i - 13, "f" + i]);
+for (let i = 1; i <= 12; i++) KEYS.push(["F" + i, 0x3A + i - 1, "f" + i]);
+for (let c = 0; c < 26; c++) { const ch = String.fromCharCode(97 + c); KEYS.push([ch.toUpperCase(), 0x04 + c, ch]); }
+for (let d = 1; d <= 10; d++) KEYS.push([String(d % 10), 0x1E + d - 1, String(d % 10)]);
+
+const $ = id => document.getElementById(id);
+for (const [name, code] of KEYS) { const o = document.createElement("option"); o.value = code; o.textContent = name; $("key").append(o); }
+
+let port = null, writer = null;
+function status(text, cls) { $("status").textContent = text; $("status").className = cls || ""; }
+
+function current() {
+  let mod = 0;
+  for (const m of Object.keys(MOD)) if ($("m_" + m).checked) mod |= MOD[m];
+  return { mod, code: +$("key").value, mode: +$("mode").value, lead: Math.max(0, Math.min(2000, +$("lead").value || 0)), enter: Math.max(0, Math.min(5000, +$("enter").value || 0)) };
+}
+function show(mod, code, mode, lead, enter) {
+  for (const m of Object.keys(MOD)) $("m_" + m).checked = !!(mod & MOD[m]);
+  $("key").value = code; $("mode").value = mode; $("lead").value = lead; $("enter").value = enter || 0; updateCC();
+}
+function updateCC() {
+  const s = current();
+  const key = (KEYS.find(k => k[1] === s.code) || [, , "?"])[2];
+  const parts = Object.keys(MOD).filter(m => s.mod & MOD[m]).concat(key);
+  const combo = parts.join("+");
+  const voice = s.mode ? "/voice tap" : "/voice hold";
+  let html = `<div>1. In System Settings → Sound → Input (Windows: Settings → Sound → Input), choose <b>Whisper Ring</b>.</div>`;
+  html += `<div>2. In Claude Code, run <code>${voice}</code>.</div>`;
+  if (combo === "space") html += `<div>3. Nothing else: Claude Code's push-to-talk is Space already.</div>`;
+  else html += `<div>3. Bind it: run <code>/keybindings</code> and add this (check it against the file's own format):</div><pre>${JSON.stringify({ bindings: [{ context: "Chat", bindings: { [combo]: "voice:pushToTalk", space: null } }] }, null, 2)}</pre>`;
+  $("cc").innerHTML = html;
+}
+["key", "mode", "lead", "enter", "m_ctrl", "m_shift", "m_alt", "m_meta"].forEach(id => $(id).addEventListener("input", updateCC));
+updateCC();
+
+async function send(line) { await writer.write(new TextEncoder().encode(line + "\n")); }
+
+async function readLoop() {
+  const reader = port.readable.getReader();
+  let buf = "";
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += new TextDecoder().decode(value);
+      let i;
+      while ((i = buf.indexOf("\n")) >= 0) {
+        const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); let m2;
+        const m = line.match(/^(OK )?KEY (\d+) (\d+) (\d+) (\d+)(?: (\d+))?$/);
+        if (m) { show(+m[2], +m[3], +m[4], +m[5], +(m[6] || 0)); status(m[1] ? "Saved on the dongle." : "Connected. Current setting loaded.", "ok"); }
+        else if (line.startsWith("BAT ")) battery(line.split(" ").slice(1).map(Number));
+        else if ((m2 = line.match(/^battery (\d+) mV.*charging (\d), usb (\d)/))) {   // the ring itself, on its own USB
+          status("Connected to the ring directly. It reports every 30 s.", "ok");
+          battery([+m2[1], 65535, (+m2[2]) | (+m2[3] << 1), null, null, 0]);
+        }
+        else if (line === "ERR") status("The dongle didn't accept that.", "err");
+      }
+    }
+  } catch (e) { status("Disconnected.", "err"); }
+  reader.releaseLock();
+}
+
+function pct(mv) {               // rough LiPo curve, at rest
+  const t = [[3400, 0], [3600, 10], [3700, 20], [3750, 40], [3850, 60], [4000, 80], [4200, 100]];
+  if (mv <= t[0][0]) return 0;
+  for (let i = 1; i < t.length; i++) if (mv <= t[i][0]) return Math.round(t[i-1][1] + (mv - t[i-1][0]) / (t[i][0] - t[i-1][0]) * (t[i][1] - t[i-1][1]));
+  return 100;
+}
+const RESET = r => r === 0 ? "power-on (battery or USB came back, or the voltage dropped too low)" :
+  r & 1 ? "reset pin" : r & 4 ? "software (flash or restart)" : r & 2 ? "watchdog" : r & 8 ? "crash" : "code 0x" + r.toString(16);
+function battery([mv, min, flags, reset, up, age]) {
+  const charging = flags & 1, usb = flags & 2, held = flags & 4, v = x => (x / 1000).toFixed(2) + " V";
+  $("batv").textContent = v(mv) + (usb ? "" : "  ~" + pct(mv) + "%");
+  const info = [];
+  info.push(usb ? (charging ? "On USB, charging." : "On USB, not charging (full, or the battery isn't connected).") : "On battery.");
+  if (min < 65535 && min < mv - 30) info.push(`Lowest since last report: <b>${v(min)}</b>.`);
+  if (!usb && min < 3300) info.push(`<span class="bad">Drops below 3.3 V under load: the battery or its wiring can't hold the voltage.</span>`);
+  if (reset !== null) info.push(`Ring up ${up} s, last start: ${RESET(reset)}.`);
+  if (reset !== null && up < 120 && reset === 0 && !usb) info.push(`<span class="bad">It restarted ${up} s ago on battery: likely the voltage collapsed.</span>`);
+  if (age > 90) info.push(`(reading is ${age} s old)`);
+  $("batinfo").innerHTML = info.join(" ");
+  const row = document.createElement("div");
+  row.textContent = `${new Date().toLocaleTimeString()}  ${v(mv)}  low ${min < 65535 ? v(min) : "–"}  ${usb ? "usb" : "bat"}${charging ? " chg" : ""}${held ? " held" : ""}${up !== null ? "  up " + up + "s" : ""}`;
+  $("batlog").prepend(row);
+}
+
+$("connect").onclick = async () => {
+  if (!("serial" in navigator)) { status("This browser can't talk to USB devices. Open this page in Chrome or Edge.", "err"); return; }
+  try {
+    port = await navigator.serial.requestPort();
+    await port.open({ baudRate: 115200 });
+    writer = port.writable.getWriter();
+    readLoop();
+    await send("STREAM 0");
+    await send("GET");
+    $("save").disabled = false;
+    status("Connected…");
+  } catch (e) { status("Couldn't connect: " + e.message, "err"); }
+};
+$("save").onclick = async () => { const s = current(); await send(`SET ${s.mod} ${s.code} ${s.mode} ${s.lead} ${s.enter}`); };
+
+document.addEventListener("keydown", e => {
+  if (e.repeat) return;
+  const mods = [e.ctrlKey && "Ctrl", e.shiftKey && "Shift", e.altKey && "Alt", e.metaKey && "Cmd"].filter(Boolean);
+  const name = e.code === "Space" ? "Space" : e.key.length === 1 ? e.key.toUpperCase() : e.key;
+  $("seen").textContent = [...mods.filter(m => m !== name), name].join(" + ") + "  (down)";
+  if (document.activeElement === $("seen")) e.preventDefault();
+});
+document.addEventListener("keyup", e => { if (!$("seen").textContent.endsWith("(up)")) $("seen").textContent = $("seen").textContent.replace("(down)", "(up)"); });
+</script>
+</body>
+</html>
