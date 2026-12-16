@@ -45,6 +45,11 @@ Two printed halves, a Seeed XIAO nRF52840 Sense, a 50 mAh LiPo, a tact switch an
   <img alt="The USB dongle, plugged in" src="docs/images/dongle.jpg" width="260">
 </p>
 
+<p align="center">
+  <img alt="The bare electronics: XIAO nRF52840 Sense, 50 mAh LiPo and the push-to-talk switch, wired and taped into one block" src="docs/images/electronics.jpg" width="300">
+  <img alt="Wiring diagram: battery to BAT+ and BAT-, switch to D6 and GND" src="docs/images/wiring.png" width="480">
+</p>
+
 <details>
 <summary><b>How it got here</b>: prototypes from the lab</summary>
 <p align="center"><img alt="Prototypes from November to December 2026: first print, battery and board fit, raised key, shell variations, clip test, rough shell, key click test, split housing, on the finger, assembled ring" src="docs/images/prototypes.jpg" width="760"></p>
