@@ -9,10 +9,9 @@
 Tap it, whisper, and your words land in Claude Code, Codex or any app.<br>
 Open source · about $35 in parts · print it tonight.</p>
 
-<p align="center">
-  <a href="docs/demo.mp4"><img alt="Demo: whisper into the ring and the prompt appears in Claude Code (32 s, sound on)" src="docs/images/demo-poster.jpg" width="800"></a>
-  <br><sub>▶ 32-second demo, sound on · voice by <a href="https://github.com/naklecha/caramel-2">Caramel-2</a></sub>
-</p>
+https://github.com/user-attachments/assets/168d2569-b373-4abd-af30-2472d14c72b6
+
+<p align="center"><sub>32-second demo, sound on · voice by <a href="https://github.com/naklecha/caramel-2">Caramel-2</a></sub></p>
 
 ## Why
 
